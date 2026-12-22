@@ -100,6 +100,7 @@
 
         input {
             flex: 1;
+            min-width: 0;
             padding: 15px 25px;
             border: none;
             outline: none;
@@ -112,6 +113,8 @@
             color: white;
             border: none;
             padding: 0 35px;
+            flex-shrink: 0;
+            white-space: nowrap;
             cursor: pointer;
             font-weight: bold;
             font-size: 1rem;
@@ -184,6 +187,11 @@
         @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
 
         @media (max-width: 600px) {
+            body { padding: 10px; }
+            .search-area { padding: 25px 12px; }
+            #result-display { padding: 0 12px 25px; }
+            input { padding: 13px 14px; }
+            button { padding: 0 18px; }
             .academic-header { flex-direction: column; text-align: center; }
             .header-logo, .header-photo { margin-bottom: 15px; }
             .marks-grid { grid-template-columns: 1fr 1fr; }
@@ -227,7 +235,7 @@
         <div class="marks-grid">
             <!-- کارتی کۆی گشتی -->
             <div class="card total-card">
-                <span class="label">کۆی گشتی نمرەی چالاکی (50%)</span>
+                <span class="label">کۆی گشتی نمرەی ئەنجامی کۆتایی (50%)</span>
                 <span id="vTotal" class="val"></span>
             </div>
 
