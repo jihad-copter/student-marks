@@ -198,7 +198,7 @@
         <div class="header-text">
             <h1>زانکۆی ڕاپەڕین</h1>
             <h2>کۆلێژی ئەندازیاری - بەشی ئەندازیاری پڕۆگرامسازی</h2>
-            <p>Machine Learning</p>
+            <p>Artificial Intelligence</p>
             <strong style="color: var(--uor-maroon);">پ.ی. جهاد انور قادر</strong>
         </div>
         <img src="lecturer.jpg" alt="Lecturer" class="header-photo">
@@ -206,8 +206,8 @@
 
     <div class="info-bar">
         <span>قۆناغ: <b>سێیەم</b></span>
-        <span>ساڵی خوێندن: <b>2025 - 2026</b></span>
-        <span>سیمستەر: <b>بەهارە</b></span>
+        <span>ساڵی خوێندن: <b>2026 - 2027</b></span>
+        <span>سیمستەر: <b>پایزە</b></span>
     </div>
 
     <div class="search-area">
@@ -232,21 +232,19 @@
             </div>
 
             <!-- نمرەکانی تاکەکە -->
-            <div class="card"><span class="label">کویز (5%)</span><span id="vQuiz" class="val"></span></div>
-            <div class="card"><span class="label">ڕاپۆرت و ئەساینمێنت (8%)</span><span id="vRapAss" class="val"></span></div>
-            <div class="card"><span class="label">تیۆری (10%)</span><span id="vTheo" class="val"></span></div>
-            <div class="card"><span class="label">پراکتیک (10%)</span><span id="vPrac" class="val"></span></div>
-            <div class="card"><span class="label">سیمینار (7%)</span><span id="vSem" class="val"></span></div>
-            <div class="card"><span class="label">پڕۆژە (8%)</span><span id="vProj" class="val"></span></div>
-            <div class="card"><span class="label">ئامادەبوون (2%)</span><span id="vAtt" class="val"></span></div>
+            <div class="card"><span class="label">میدتێرمی تیۆری (10%)</span><span id="vMidTheo" class="val"></span></div>
+            <div class="card"><span class="label">میدتێرمی پراکتیک (10%)</span><span id="vMidPrac" class="val"></span></div>
+            <div class="card"><span class="label">کویز (7%)</span><span id="vQuiz" class="val"></span></div>
+            <div class="card"><span class="label">ئەساینمێنتی ڤیدیۆ (5%)</span><span id="vAssign" class="val"></span></div>
+            <div class="card"><span class="label">سیمینار و پڕۆژەی کۆتایی (15%)</span><span id="vSemProj" class="val"></span></div>
+            <div class="card"><span class="label">چالاکی و ئامادەبوون (3%)</span><span id="vAtt" class="val"></span></div>
             <div class="card plus-card"><span class="label">پڵەس (+)</span><span id="vPlus" class="val"></span></div>
-            <div class="card extra-card"><span class="label">Self-Collected Dataset</span><span id="vExtra" class="val"></span></div>
         </div>
     </div>
 </div>
 
 <div class="footer">
-    <p>© 2025 University of Raparin | Software Engineering Department</p>
+    <p>© 2026 University of Raparin | Software Engineering Department</p>
     <div class="counter">
         <img src="https://hitwebcounter.com/counter/counter.php?page=jihad_uor_portal&style=0006&nbdigits=5&type=page&initCount=0" title="Visitor Counter" Alt="Visitor Counter" border="0" />
     </div>
@@ -274,15 +272,13 @@
 
             document.getElementById('sName').innerText    = student.name;
             document.getElementById('vTotal').innerText   = student.total;
-            document.getElementById('vQuiz').innerText    = student.quiz;
-            document.getElementById('vRapAss').innerText  = student.rap_ass;
-            document.getElementById('vTheo').innerText    = student.theo;
-            document.getElementById('vPrac').innerText    = student.prac;
-            document.getElementById('vSem').innerText     = student.sem;
-            document.getElementById('vProj').innerText    = student.proj;
-            document.getElementById('vAtt').innerText     = student.att;
-            document.getElementById('vPlus').innerText    = student.plus  || 0;
-            document.getElementById('vExtra').innerText   = student.extra || 0;
+            document.getElementById('vMidTheo').innerText = student.midTheo ?? '-';
+            document.getElementById('vMidPrac').innerText = student.midPrac ?? '-';
+            document.getElementById('vQuiz').innerText = student.quiz ?? '-';
+            document.getElementById('vAssign').innerText = student.assign ?? '-';
+            document.getElementById('vSemProj').innerText = student.semProj ?? '-';
+            document.getElementById('vAtt').innerText = student.att ?? '-';
+            document.getElementById('vPlus').innerText = student.plus ?? 0;
 
             logToSheet(student.name, student.email);
             resArea.scrollIntoView({ behavior: 'smooth' });
