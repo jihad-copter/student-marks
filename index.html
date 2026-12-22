@@ -254,14 +254,14 @@
     const scriptURL = "https://script.google.com/macros/s/AKfycbwo4ZAXybTYZsHX33skPgSIFPgyVWU-kW9OAoQ1XJkqx-YzNefd_HGykGfbj1qmWf0CDg/exec";
 
     let db = [];
-    fetch('./data.json')
+    fetch('./data.json?v=' + Date.now())
         .then(res => res.json())
         .then(data => db = data)
         .catch(e => console.error("Data Load Error:", e));
 
     function findMarks() {
         const mail = document.getElementById('emailInp').value.trim().toLowerCase();
-        const student = db.find(s => s.email.toLowerCase() === mail);
+        const student = mail && db.find(s => s.email.toLowerCase() === mail);
 
         const resArea = document.getElementById('result-display');
         const errArea = document.getElementById('errMsg');
